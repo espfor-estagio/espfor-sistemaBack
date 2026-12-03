@@ -26,6 +26,7 @@ dependencies {
 	implementation 'org.hibernate.orm:hibernate-community-dialects'
 	implementation 'org.xerial:sqlite-jdbc:3.54.1.0'
 	implementation 'io.jsonwebtoken:jjwt-api:0.13.0'
+	implementation 'io.github.openhtmltopdf:openhtmltopdf-pdfbox:1.1.24'
 	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
 	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
