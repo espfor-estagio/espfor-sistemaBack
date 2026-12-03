@@ -27,7 +27,7 @@ public class PalestraLembreteScheduler {
     public void dispararLembretesAutomaticos() {
         LocalDateTime agora = LocalDateTime.now();
         for (Palestra p : palestraRepo.findByStatus(StatusPalestra.ABERTA)) {
-            LocalDateTime inicio = LocalDateTime.parse(p.getDataEvento() + "T" + p.getHorarioInicio());
+            LocalDateTime inicio = LocalDateTime.of(p.getDataEvento(), p.getHorarioInicio());
             long horas = ChronoUnit.HOURS.between(agora, inicio);
             if (horas >= 22 && horas <= 24) {
                 enviarSeNaoEnviado(p, "24H", "Lembrete: palestra amanhã - " + p.getTitulo());

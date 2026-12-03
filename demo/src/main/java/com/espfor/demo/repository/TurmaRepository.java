@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface TurmaRepository extends JpaRepository<Turma, Long> {
 
-    @EntityGraph(attributePaths = {"curso", "professor", "tipoAvaliacao"})
+    @EntityGraph(attributePaths = {"curso", "curso.projeto", "professor", "tipoAvaliacao"})
     List<Turma> findAllByOrderByDataInicioDescNomeAsc();
 
     @EntityGraph(attributePaths = {"curso", "professor", "tipoAvaliacao"})

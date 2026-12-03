@@ -25,4 +25,6 @@ public interface DocumentoIdentificacaoRepository extends JpaRepository<Document
     List<DocumentoIdentificacao> findByAlunoIdAndStatusOrderByCriadoEmDesc(Long alunoId, StatusDocumento status);
 
     boolean existsByAlunoIdAndStatus(Long alunoId, StatusDocumento status);
+
+    long countByStatus(StatusDocumento status);
 }

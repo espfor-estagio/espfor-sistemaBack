@@ -11,7 +11,7 @@ public interface SolicitacaoDocumentoRepository extends JpaRepository<Solicitaca
     @EntityGraph(attributePaths = {"aluno", "curso", "turma", "modelo", "analisadoPor"})
     List<SolicitacaoDocumento> findByAlunoIdOrderBySolicitadoEmDesc(Long alunoId);
 
-    @EntityGraph(attributePaths = {"aluno", "curso", "turma", "modelo", "analisadoPor"})
+    @EntityGraph(attributePaths = {"aluno", "aluno.unidadeSaude", "curso", "curso.projeto", "turma", "modelo", "analisadoPor"})
     List<SolicitacaoDocumento> findAllByOrderBySolicitadoEmDesc();
 
     @EntityGraph(attributePaths = {"aluno", "curso", "turma", "modelo", "analisadoPor"})

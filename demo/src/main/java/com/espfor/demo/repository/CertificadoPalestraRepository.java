@@ -12,6 +12,9 @@ public interface CertificadoPalestraRepository extends JpaRepository<Certificado
     @EntityGraph(attributePaths = {"palestra", "usuario", "modelo", "emitidoPor"})
     List<CertificadoPalestra> findByUsuarioIdOrderByEmitidoEmDesc(Long usuarioId);
 
+    @EntityGraph(attributePaths = {"palestra", "usuario", "usuario.unidadeSaude", "modelo", "emitidoPor"})
+    List<CertificadoPalestra> findAllByOrderByEmitidoEmDesc();
+
     @EntityGraph(attributePaths = {"palestra", "usuario", "modelo", "emitidoPor"})
     Optional<CertificadoPalestra> findWithDetalhesById(Long id);
 

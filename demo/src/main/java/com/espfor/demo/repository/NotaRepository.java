@@ -18,4 +18,7 @@ public interface NotaRepository extends JpaRepository<Nota, Long> {
     Optional<Nota> findWithDetalhesById(Long id);
 
     List<Nota> findByAlunoIdAndTurmaCursoId(Long alunoId, Long cursoId);
+
+    @EntityGraph(attributePaths = {"turma", "turma.curso", "aluno", "tipoAvaliacao"})
+    List<Nota> findAllByOrderByLancadoEmDesc();
 }
