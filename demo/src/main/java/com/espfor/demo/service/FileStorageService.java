@@ -147,29 +147,28 @@ public class FileStorageService {
         return filename.substring(dot + 1).toLowerCase(Locale.ROOT);
     }
 
+    public Path getRootLocation() {
+        return this.rootLocation;
+    }
+
     public String salvarBytes(byte[] bytes, String subpasta, String nomeOriginal) {
         try {
-            Path dir = Path.of("storage", subpasta).toAbsolutePath().normalize();
+            Path dir = resolveSafe(subpasta);
             Files.createDirectories(dir);
-            String nomeArquivo = UUID.randomUUID() + "_" + nomeOriginal;
-            Path destino = dir.resolve(nomeArquivo);
+            String cleanName = StringUtils.cleanPath(nomeOriginal != null ? nomeOriginal : "arquivo.bin");
+            String nomeArquivo = UUID.randomUUID() + "_" + cleanName;
+            Path destino = dir.resolve(nomeArquivo).normalize();
+            if (!destino.startsWith(this.rootLocation)) {
+                throw new BusinessException("Caminho de destino invalido.");
+            }
             Files.write(destino, bytes);
-            return subpasta + "/" + nomeArquivo;
+            return this.rootLocation.relativize(destino).toString().replace('\\', '/');
         } catch (IOException e) {
             throw new IllegalStateException("Falha ao salvar arquivo gerado: " + e.getMessage(), e);
         }
     }
 
     public Resource carregarComoResource(String caminhoRelativo) {
-        try {
-            Path base = Path.of("storage").toAbsolutePath().normalize();
-            Path arquivo = base.resolve(caminhoRelativo).normalize();
-            if (!arquivo.startsWith(base) || !Files.exists(arquivo)) {
-                throw new IllegalArgumentException("Arquivo não encontrado: " + caminhoRelativo);
-            }
-            return new UrlResource(arquivo.toUri());
-        } catch (MalformedURLException e) {
-            throw new IllegalStateException("Caminho de arquivo inválido: " + caminhoRelativo, e);
-        }
+        return loadAsResource(caminhoRelativo);
     }
 }
