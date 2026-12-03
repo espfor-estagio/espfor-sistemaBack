@@ -18,9 +18,13 @@ public class OpenApiConfig {
     public OpenAPI espforOpenApi() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("ESPFOR — API REST de Gestão Acadêmica e Eventos")
-                        .description("API REST do backend ESPFOR (Spring Boot + SQLite 3) para gestão acadêmica, administrativa e de eventos educacionais.")
-                        .version("0.1.0")
+                        .title("ESPFOR — API REST de Gestao Academica, Administrativa e de Eventos")
+                        .description("""
+                                API REST completa do backend ESPFOR (Spring Boot + SQLite 3 + Flyway + JWT), \
+                                cobrindo todas as 53 historias de usuario dos 6 perfis (ADMIN, COORDENADOR, \
+                                SECRETARIA, PROFESSOR, PALESTRANTE e ALUNO). \
+                                Autentique-se em POST /api/auth/login e informe o token JWT no botao Authorize.""")
+                        .version("1.0.0")
                         .contact(new Contact().name("Equipe ESPFOR")))
                 .addSecurityItem(new SecurityRequirement().addList(BEARER_SCHEME_NAME))
                 .components(new Components()
@@ -28,6 +32,7 @@ public class OpenApiConfig {
                                 .name(BEARER_SCHEME_NAME)
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("bearer")
-                                .bearerFormat("JWT")));
+                                .bearerFormat("JWT")
+                                .description("Informe o token JWT retornado por /api/auth/login")));
     }
 }
