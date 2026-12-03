@@ -1,0 +1,165 @@
+Contextualização do Sistema
+O sistema consiste em uma plataforma web integrada de gestão acadêmica, administrativa e de eventos educacionais, concebida para modernizar, centralizar e dar rastreabilidade aos processos de capacitação continuada e qualificação profissional na área da saúde. A solução abrange todo o ciclo de vida formativo desde o planejamento institucional de projetos e cursos até a execução em sala de aula, controle de eventos científicos e emissão automatizada de documentos e certificados oficiais.
+Estruturada sob um modelo de controle de acesso baseado em perfis (Administrador, Coordenador, Secretária, Professor, Palestrante e Aluno), a plataforma substitui fluxos manuais e descentralizados por uma operação digital auditável, conectando a gestão pedagógica, o suporte administrativo e o corpo discente e docente em um único ambiente
+
+Histórias de usuário
+
+1. Perfil: Aluno 
+HUal-01 - Solicitação de Cadastro
+Como aluno, quero realizar meu cadastro na plataforma, para solicitar acesso ao sistema após aprovação da coordenação ou secretaria.
+Critério de Aceite: O acesso permanece bloqueado/pendente até que um Coordenador ou Secretária aprove o cadastro.
+
+HUal-02 - Autenticação (Login)
+Como Aluno aprovado, quero fazer login no sistema com minhas credenciais, para acessar meu painel acadêmico.
+
+HUal-03 - Envio de Documentos de Identificação
+Como aluno, quero anexar e enviar meus documentos pessoais (como RG ou CNH), para que sejam validados pela secretaria/coordenação e habilitem minha matrícula.
+
+HUal-04 - Solicitação de Inscrição em Cursos
+Como aluno, quero solicitar inscrição em um ou mais cursos disponíveis no catálogo, para participar das formações oferecidas.
+Critério de Aceite: A inscrição fica com status pendente até a aprovação da secretaria conforme disponibilidade de vagas.
+
+HUal-05 - Consulta de Frequências e Notas
+Como aluno, quero visualizar minhas frequências e notas discriminadas por curso em andamento, para acompanhar meu desempenho acadêmico.
+
+HUal-06 - Solicitação de Declarações e Certificados
+Como aluno, quero solicitar a emissão de declarações ou certificados de cursos, para comprovar minha participação ou conclusão.
+Critério de Aceite: A secretaria analisa os requisitos; se aprovada, disponibiliza o documento preenchido; se recusada, exibe a justificativa da recusa.
+HUal-07 - Visualização e Download de Materiais de Curso
+Como aluno matriculado, quero visualizar e baixar os materiais didáticos postados pelo professor do meu curso/turma, para estudar os conteúdos ministrados.
+
+HUal-08 - Central de Notificações (Sininho)
+Como aluno, quero visualizar todas as minhas notificações pelo ícone de sininho, incluindo alertas de palestras e liberação de documentos aprovados e baixar os arquivos diretamente por ali, para não perder atualizações importantes.
+
+HUal-09 - Visualização de Palestras no Dashboard
+Como aluno, quero visualizar mini banners no dashboard com as palestras que estão com inscrições abertas, para descobrir e acessar rapidamente novos eventos.
+
+HUal-10 - Inscrição Rápida em Palestras
+Como Aluno, quero me inscrever em uma palestra por meio de um modal de confirmação rápida com meus dados já pré-preenchidos, selecionando apenas minha Unidade de Saúde/Setor, para concluir a inscrição sem retrabalho.
+
+HUal-11 - Registro de Presença em Palestra via PIN
+Como aluno inscrito em uma palestra, quero registrar minha própria presença inserindo o Código PIN divulgado no evento, para validar minha participação.
+Critério de Aceite: O sistema deve limitar o registro a apenas uma confirmação por CPF logado.
+
+HUal-12 - Visualização e Download de Certificado de Palestra
+Como aluno presente em uma palestra, quero visualizar e baixar meu certificado em PDF após a validação da presença e emissão pela secretaria, para comprovar minha participação no evento.
+
+2. Perfil: Coordenador
+
+HUco-01 - Visualização de Indicadores no Dashboard
+Como coordenador, quero visualizar os cartões de resumo no dashboard, para acompanhar rapidamente os principais números de cursos, turmas e cadastros.
+
+HUco-02 - Cadastro e Edição de Projetos
+Como coordenador, quero cadastrar e editar projetos informando nome, responsável, descrição, período e cursos vinculados, para organizar as iniciativas pedagógicas da instituição.
+
+HUco-03 - Gerenciamento de Cursos Vinculados ao Projeto
+Como coordenador, quero vincular ou desvincular cursos de um projeto existente, para manter a estrutura programática atualizada.
+
+HUco-04 - Cadastro de Cursos
+Como coordenador, quero cadastrar um curso informando nome, carga horária, quantidade de vagas, descrição para o catálogo, data inicial e final, dias/horários e vínculo opcional com um projeto, para disponibilizá-lo para inscrições.
+
+HUco-05 - Gerenciamento de Curso e Período de Inscrição
+Como coordenador, quero editar as informações de um curso, definir seu período de inscrição e adicionar novas turmas, para controlar o ciclo de oferta do curso.
+
+HUco-06 - Cadastro de Turmas a partir de Alunos Aprovados
+Como coordenador, quero criar turmas vinculadas a um curso (puxando a lista de alunos já aprovados pela secretaria) e definir nome da turma, dias da semana, horários, sala/ambiente, período inicial/final e limite de vagas, para estruturar a execução das aulas.
+
+HUco-07 - Visualização de Turmas e Alunos
+Como coordenador, quero filtrar turmas por curso e visualizar os detalhes dos alunos enturmados, para monitorar a ocupação e o andamento de cada turma.
+
+HUco-08 - Alocação Manual de Aluno em Turma
+Como coordenador, quero adicionar um aluno aprovado a uma turma enquanto houver vagas disponíveis, para realizar ajustes manuais de enturmação.
+
+HUco-09 - Aprovação ou Recusa de Cadastros de Usuários
+Como coordenador, quero aprovar ou recusar solicitações de cadastro de Alunos, Professores e Palestrantes, para controlar quem tem permissão de acesso à plataforma.
+
+HUco-10 - Validação de Documentos de Alunos
+Como coordenador, quero analisar e validar os documentos de identificação enviados pelos alunos, para garantir a regularidade documental dos participantes.
+
+HUco-11 - Geração e Exportação de Relatórios
+Como coordenador, quero gerar e baixar relatórios filtrados por período, para prestar contas e analisar resultados acadêmicos.
+
+3. Perfil: Professor
+
+HUpr-01 - Registro de Frequência
+Como professor, quero selecionar um curso e uma turma específica para registrar a frequência dos alunos, para manter o controle de assiduidade atualizado.
+
+HUpr-02 - Lançamento de Notas por Tipo de Avaliação
+Como professor, quero lançar as notas dos alunos de acordo com o tipo de avaliação configurada para a turma, para registrar o rendimento acadêmico.
+
+HUpr-03 - Disponibilização de Materiais Didáticos
+Como professor, quero anexar materiais didáticos selecionando o curso e a turma de destino, para que os alunos matriculados tenham acesso ao conteúdo.
+
+HUpr-04 - Configurações de Perfil
+Como professor, quero acessar uma tela de configurações de perfil, para visualizar e atualizar meus dados pessoais e credenciais.
+
+4. Perfil: Secretária
+
+HUse-01 - Consulta de Projetos e Cursos
+Como Secretária, quero visualizar os projetos e cursos cadastrados (sem permissão para criá-los), para acompanhar a oferta acadêmica e atender às demandas administrativas.
+HUse-02 - Aprovação ou Recusa de Inscrições em Cursos
+Como Secretária, quero aprovar ou recusar as solicitações de inscrição dos alunos nos cursos respeitando o limite de vagas, para habilitar os candidatos aptos à enturmação pelo coordenador.
+HUse-03 - Visualização de Turmas por Curso
+Como Secretária, quero visualizar as turmas filtrando por curso, para consultar a distribuição dos alunos nas salas e horários.
+HUse-04 - Validação ou Recusa de Documentos de Identificação
+Como Secretária, quero validar ou recusar os documentos de identificação enviados pelos alunos, para assegurar a conformidade cadastral.
+HUse-05 - Cadastro de Modelos de Documentos Oficiais
+Como Secretária, quero cadastrar modelos de documentos oficiais (como declarações e certificados), para padronizar as emissões da instituição.
+HUse-06 - Análise e Envio de Declarações e Certificados de Cursos
+Como Secretária, quero avaliar as solicitações de declarações e certificados conforme os critérios exigidos e enviá-los preenchidos ao aluno (ou recusar com justificativa), para atender às demandas documentais.
+HUse-07 - Geração de Relatórios Administrativos
+Como Secretária, quero gerar diferentes tipos de relatórios por período selecionado, para apoiar a gestão documental e acadêmica.
+HUse-08 - Envio de Lembretes Manuais
+Como Secretária, quero enviar lembretes personalizados para alunos, professores e palestrantes, para comunicar avisos e prazos importantes.
+HUse-09 - Cadastro de Palestras
+Como Secretária, quero cadastrar novas palestras informando título, data, horário, local ou link, limite de vagas e vinculando um palestrante aprovado, para organizar a agenda de eventos.
+HUse-10 - Divulgação de Palestras e Lembretes Automáticos
+Como Secretária, quero divulgar palestras abertas e disparar lembretes automáticos para alunos e palestrantes vinculados, para maximizar a adesão e evitar ausências.
+HUse-11 - Gerenciamento de Código PIN e Lista de Presença
+Como Secretária, quero gerenciar o Código de Presença (PIN) da palestra, liberar o registro para os alunos e validar manualmente a lista de presença, para controlar com precisão quem efetivamente participou.
+HUse-12 - Emissão de Certificados de Palestras em PDF
+Como Secretária, quero emitir e enviar os certificados das palestras em PDF para o palestrante e exclusivamente para os alunos com status "Presente", para certificar apenas os participantes validados.
+
+5. Perfil: Administrador
+
+HUadm-01 - Acesso Inicial via Seed e Login
+Como Administrador inicial (pré-cadastrado via seed no banco de dados), quero realizar login no sistema, para iniciar a configuração institucional e gestão de acessos.
+HUadm-02 - Gestão de Contas Administrativas e Pedagógicas
+Como Administrador, quero cadastrar, editar e gerenciar contas de coordenadores, secretários e outros administradores, para manter a equipe gestora devidamente habilitada.
+HUadm-03 - Controle de Status e Redefinição de Acesso de Usuários
+Como Administrador, quero ativar, bloquear ou redefinir senha/perfil de qualquer usuário cadastrado em caso de desligamento ou mudança de setor, para garantir a segurança da informação.
+HUadm-04 - Configuração de Parâmetros Institucionais Globais
+Como Administrador, quero configurar a logo oficial, nome da instituição, dados do diretor/gestor para assinatura e modelos base de cabeçalho e rodapé, para padronizar a identidade visual de todos os documentos emitidos.
+HUadm-05 - Gestão de Tabelas Auxiliares
+Como Administrador, quero cadastrar e gerenciar tabelas auxiliares (Unidades de Saúde/Setores, Categorias Profissionais e Tipos de Avaliação), para manter os formulários e fluxos do sistema alinhados às regras da instituição.
+HUadm-06- Auditoria de Ações Críticas
+Como Administrador, quero visualizar logs de auditoria contendo o histórico de aprovações de cadastro, validação de documentos e emissões de certificados (com autor, data e hora), para garantir rastreabilidade e governança.
+HUadm-07 - Relatórios Gerenciais Consolidados
+Como Administrador, quero visualizar indicadores e relatórios consolidados de todo o sistema (total de cursos, palestras, alunos certificados e métricas por período), para apoiar a tomada de decisão estratégica.
+
+
+6. Perfil: Palestrante
+
+HUpa01 - Solicitação de Cadastro
+Como palestrante, quero realizar meu cadastro na plataforma e aguardar a aprovação do coordenador, para estar apto a ser vinculado a palestras pela secretaria.
+HUpa02 - Autenticação (Login)
+Como palestrante aprovado, quero acessar o sistema com meu login e senha, para gerenciar minhas participações em eventos.
+HUpa03 - Visualização do Card "Minhas Palestras"
+Como palestrante, quero visualizar no meu dashboard o card "Minhas Palestras" com título, data, horário, local/link e total de inscritos das palestras às quais fui vinculado, para acompanhar minha agenda.
+HUpa04 - Gestão de Materiais e Slides da Palestra
+Como palestrante, quero anexar e gerenciar materiais didáticos/slides vinculados às minhas palestras, para disponibilizar o conteúdo aos participantes.
+HUpa05 - Recebimento de Notificações e Lembretes
+Como palestrante, quero receber notificações e lembretes enviados pela secretaria por meio do ícone de sininho, para me manter informado sobre prazos e atualizações dos eventos.
+HUpa06 - Download de Certificado de Palestrante
+Como palestrante, quero visualizar e baixar meu Certificado de Palestra em PDF na área de documentos/certificados após a emissão pela secretaria, para comprovar minha atuação como ministrante.
+HUpa07 - Configurações de Perfil
+Como palestrante, quero acessar a tela de configurações de perfil, para atualizar meus dados cadastrais e senha.
+
+
+
+
+
+
+
+
+

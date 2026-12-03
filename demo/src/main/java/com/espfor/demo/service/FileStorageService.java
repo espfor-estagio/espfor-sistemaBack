@@ -25,6 +25,7 @@ public class FileStorageService {
     public static final Set<String> IMAGE_EXTENSIONS = Set.of("png", "jpg", "jpeg", "webp");
     public static final Set<String> IMAGE_CONTENT_TYPES = Set.of("image/png", "image/jpeg", "image/webp");
     public static final Set<String> DOCUMENT_EXTENSIONS = Set.of("pdf", "png", "jpg", "jpeg", "webp");
+    public static final Set<String> DOCUMENT_CONTENT_TYPES = Set.of("application/pdf", "image/png", "image/jpeg", "image/webp");
 
     private final Path rootLocation;
 
