@@ -24,4 +24,13 @@ public interface MatriculaTurmaRepository extends JpaRepository<MatriculaTurma, 
 
     @EntityGraph(attributePaths = {"turma", "aluno", "inscricao"})
     List<MatriculaTurma> findByTurmaIdOrderByMatriculadoEmAsc(Long turmaId);
+
+    @EntityGraph(attributePaths = {"turma", "turma.curso", "turma.professor", "turma.tipoAvaliacao", "aluno", "inscricao"})
+    List<MatriculaTurma> findByAlunoIdOrderByMatriculadoEmDesc(Long alunoId);
+
+    @EntityGraph(attributePaths = {"turma", "turma.curso", "turma.professor", "turma.tipoAvaliacao", "aluno", "inscricao"})
+    List<MatriculaTurma> findByAlunoIdAndTurmaCursoIdOrderByMatriculadoEmDesc(Long alunoId, Long cursoId);
+
+    @EntityGraph(attributePaths = {"turma", "turma.curso", "turma.professor", "turma.tipoAvaliacao", "aluno", "inscricao"})
+    Optional<MatriculaTurma> findWithDetalhesByAlunoIdAndTurmaId(Long alunoId, Long turmaId);
 }

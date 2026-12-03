@@ -17,5 +17,11 @@ public interface TurmaRepository extends JpaRepository<Turma, Long> {
     @EntityGraph(attributePaths = {"curso", "professor", "tipoAvaliacao"})
     Optional<Turma> findWithDetalhesById(Long id);
 
+    @EntityGraph(attributePaths = {"curso", "professor", "tipoAvaliacao"})
+    List<Turma> findByProfessorIdOrderByDataInicioDescNomeAsc(Long professorId);
+
+    @EntityGraph(attributePaths = {"curso", "professor", "tipoAvaliacao"})
+    List<Turma> findByProfessorIdAndCursoIdOrderByDataInicioAscNomeAsc(Long professorId, Long cursoId);
+
     boolean existsByCursoId(Long cursoId);
 }

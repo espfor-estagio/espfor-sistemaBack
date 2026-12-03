@@ -26,6 +26,25 @@ public class FileStorageService {
     public static final Set<String> IMAGE_CONTENT_TYPES = Set.of("image/png", "image/jpeg", "image/webp");
     public static final Set<String> DOCUMENT_EXTENSIONS = Set.of("pdf", "png", "jpg", "jpeg", "webp");
     public static final Set<String> DOCUMENT_CONTENT_TYPES = Set.of("application/pdf", "image/png", "image/jpeg", "image/webp");
+    public static final Set<String> MATERIAL_EXTENSIONS = Set.of(
+            "pdf", "ppt", "pptx", "doc", "docx", "xls", "xlsx", "txt", "png", "jpg", "jpeg", "webp", "zip"
+    );
+    public static final Set<String> MATERIAL_CONTENT_TYPES = Set.of(
+            "application/pdf",
+            "application/vnd.ms-powerpoint",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "text/plain",
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "application/zip",
+            "application/x-zip-compressed",
+            "application/octet-stream"
+    );
 
     private final Path rootLocation;
 
