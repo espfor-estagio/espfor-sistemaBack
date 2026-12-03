@@ -146,4 +146,30 @@ public class FileStorageService {
         }
         return filename.substring(dot + 1).toLowerCase(Locale.ROOT);
     }
+
+    public String salvarBytes(byte[] bytes, String subpasta, String nomeOriginal) {
+        try {
+            Path dir = Path.of("storage", subpasta).toAbsolutePath().normalize();
+            Files.createDirectories(dir);
+            String nomeArquivo = UUID.randomUUID() + "_" + nomeOriginal;
+            Path destino = dir.resolve(nomeArquivo);
+            Files.write(destino, bytes);
+            return subpasta + "/" + nomeArquivo;
+        } catch (IOException e) {
+            throw new IllegalStateException("Falha ao salvar arquivo gerado: " + e.getMessage(), e);
+        }
+    }
+
+    public Resource carregarComoResource(String caminhoRelativo) {
+        try {
+            Path base = Path.of("storage").toAbsolutePath().normalize();
+            Path arquivo = base.resolve(caminhoRelativo).normalize();
+            if (!arquivo.startsWith(base) || !Files.exists(arquivo)) {
+                throw new IllegalArgumentException("Arquivo não encontrado: " + caminhoRelativo);
+            }
+            return new UrlResource(arquivo.toUri());
+        } catch (MalformedURLException e) {
+            throw new IllegalStateException("Caminho de arquivo inválido: " + caminhoRelativo, e);
+        }
+    }
 }

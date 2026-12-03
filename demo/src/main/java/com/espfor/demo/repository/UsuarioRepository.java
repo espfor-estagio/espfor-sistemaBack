@@ -43,4 +43,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     List<Usuario> findByStatusAndPerfilInOrderByCriadoEmAsc(StatusUsuario status, Collection<PerfilUsuario> perfis);
 
     long countByPerfilAndStatus(PerfilUsuario perfil, StatusUsuario status);
+
+    List<Usuario> findByPerfilAndStatus(PerfilUsuario perfil, StatusUsuario status);
 }
