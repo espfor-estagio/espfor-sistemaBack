@@ -8,27 +8,43 @@ import com.espfor.demo.model.*;
 import com.espfor.demo.model.enums.*;
 import com.espfor.demo.repository.*;
 import com.espfor.demo.service.*;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
 @Transactional
 class Etapa5DocumentosCertificadosNotificacoesTest {
 
+    @TempDir
+    static Path tempDir;
+
+    @DynamicPropertySource
+    static void configureTestProperties(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", () ->
+            "jdbc:sqlite:" + tempDir.resolve("espfor-etapa5-test.db").toAbsolutePath() + "?foreign_keys=on&journal_mode=WAL&busy_timeout=5000");
+        registry.add("app.storage.base-dir", () ->
+            tempDir.resolve("storage").toAbsolutePath().toString());
+    }
+
     @Autowired private ModeloDocumentoService modeloService;
     @Autowired private SolicitacaoDocumentoService solicService;
     @Autowired private CertificadoPalestraService certPalestraService;
     @Autowired private NotificacaoService notifService;
+    @Autowired private FileStorageService storageService;
     @Autowired private UsuarioRepository usuarioRepo;
     @Autowired private CursoRepository cursoRepo;
     @Autowired private PalestraRepository palestraRepo;
     @Autowired private InscricaoPalestraRepository inscPalestraRepo;
+    @Autowired private UnidadeSaudeRepository unidadeSaudeRepo;
 
     @Test
     void deveAprovarSolicitacaoGerarPdfENotificarAluno() {
@@ -50,7 +66,7 @@ class Etapa5DocumentosCertificadosNotificacoesTest {
         assertNotNull(aprovada.codigoAutenticidade());
 
         var docSalvo = solicService.buscarParaDownload(solic.id(), aluno);
-        assertTrue(Files.exists(Path.of("storage", docSalvo.getArquivoPdfPath())));
+        assertTrue(storageService.carregarComoResource(docSalvo.getArquivoPdfPath()).exists());
 
         var central = notifService.listarMinhas(aluno.getId());
         assertEquals(1, central.naoLidas());
@@ -70,16 +86,28 @@ class Etapa5DocumentosCertificadosNotificacoesTest {
         ), secretaria);
 
         Palestra palestra = palestraRepo.save(Palestra.builder()
-            .titulo("Saúde Coletiva").dataEvento(LocalDate.now()).horarioInicio(LocalTime.of(14, 0))
-            .localOuLink("Auditório").limiteVagas(50).palestrante(palestrante)
-            .status(StatusPalestra.ENCERRADA).criadoPor(secretaria).build());
+            .titulo("Saúde Coletiva")
+            .dataEvento(LocalDate.now())
+            .horarioInicio(LocalTime.of(14, 0))
+            .horarioFim(LocalTime.of(16, 0))
+            .localOuLink("Auditório")
+            .limiteVagas(50)
+            .palestrante(palestrante)
+            .status(StatusPalestra.ENCERRADA)
+            .pinLiberado(false)
+            .criadoPor(secretaria)
+            .criadoEm(LocalDateTime.now())
+            .build());
+
+        UnidadeSaude unidade = unidadeSaudeRepo.findAll().stream().findFirst()
+            .orElseGet(() -> unidadeSaudeRepo.save(UnidadeSaude.builder().nome("UBS Teste").ativo(true).build()));
 
         inscPalestraRepo.save(InscricaoPalestra.builder()
             .palestra(palestra).aluno(alunoPresente).cpfAluno(alunoPresente.getCpf())
-            .statusPresenca(StatusPresencaPalestra.PRESENTE).build());
+            .unidadeSaude(unidade).statusPresenca(StatusPresencaPalestra.PRESENTE).confirmadoViaPin(false).build());
         inscPalestraRepo.save(InscricaoPalestra.builder()
             .palestra(palestra).aluno(alunoAusente).cpfAluno(alunoAusente.getCpf())
-            .statusPresenca(StatusPresencaPalestra.AUSENTE).build());
+            .unidadeSaude(unidade).statusPresenca(StatusPresencaPalestra.AUSENTE).confirmadoViaPin(false).build());
 
         int emitidos = certPalestraService.emitirEmLote(palestra.getId(), new EmitirCertificadosPalestraRequest(modelo.id(), modelo.id()), secretaria);
 

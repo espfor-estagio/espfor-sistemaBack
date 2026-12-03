@@ -31,4 +31,7 @@ public interface PalestraRepository extends JpaRepository<Palestra, Long> {
 
     @EntityGraph(attributePaths = {"palestrante", "criadoPor"})
     List<Palestra> findByPalestranteIdOrderByDataEventoAscHorarioInicioAsc(Long palestranteId);
+
+    @EntityGraph(attributePaths = {"palestrante"})
+    List<Palestra> findByStatus(StatusPalestra status);
 }
