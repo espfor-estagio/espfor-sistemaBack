@@ -31,6 +31,9 @@ public interface InscricaoPalestraRepository extends JpaRepository<InscricaoPale
     @EntityGraph(attributePaths = {"palestra", "palestra.palestrante", "aluno", "unidadeSaude", "validadoManualmentePor"})
     List<InscricaoPalestra> findByAlunoIdOrderByCriadoEmDesc(Long alunoId);
 
+    @EntityGraph(attributePaths = {"palestra", "palestra.palestrante", "aluno", "unidadeSaude", "validadoManualmentePor"})
+    List<InscricaoPalestra> findAllByOrderByCriadoEmDesc();
+
     @EntityGraph(attributePaths = {"aluno", "palestra"})
     List<InscricaoPalestra> findByPalestraId(Long palestraId);
 

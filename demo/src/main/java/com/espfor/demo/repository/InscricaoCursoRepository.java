@@ -17,6 +17,8 @@ public interface InscricaoCursoRepository extends JpaRepository<InscricaoCurso, 
 
     long countByCursoIdAndStatus(Long cursoId, StatusInscricaoCurso status);
 
+    long countByStatus(StatusInscricaoCurso status);
+
     @Query("SELECT i.curso.id, COUNT(i) FROM InscricaoCurso i WHERE i.curso.id IN :cursoIds AND i.status = :status GROUP BY i.curso.id")
     List<Object[]> countByCursoIdsAndStatus(@Param("cursoIds") List<Long> cursoIds, @Param("status") StatusInscricaoCurso status);
 
@@ -29,7 +31,7 @@ public interface InscricaoCursoRepository extends JpaRepository<InscricaoCurso, 
     @EntityGraph(attributePaths = {"curso", "curso.projeto", "aluno", "analisadoPor"})
     List<InscricaoCurso> findByAlunoIdOrderByCriadoEmDesc(Long alunoId);
 
-    @EntityGraph(attributePaths = {"curso", "curso.projeto", "aluno", "analisadoPor"})
+    @EntityGraph(attributePaths = {"curso", "curso.projeto", "aluno", "aluno.unidadeSaude", "analisadoPor"})
     List<InscricaoCurso> findAllByOrderByCriadoEmDesc();
 
     @EntityGraph(attributePaths = {"curso", "curso.projeto", "aluno", "analisadoPor"})

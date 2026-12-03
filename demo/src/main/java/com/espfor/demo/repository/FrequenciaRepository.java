@@ -21,4 +21,7 @@ public interface FrequenciaRepository extends JpaRepository<Frequencia, Long> {
     Optional<Frequencia> findByTurmaIdAndAlunoIdAndDataAula(Long turmaId, Long alunoId, LocalDate dataAula);
 
     List<Frequencia> findByAlunoIdAndTurmaCursoId(Long alunoId, Long cursoId);
+
+    @EntityGraph(attributePaths = {"turma", "turma.curso", "aluno"})
+    List<Frequencia> findAllByOrderByDataAulaDesc();
 }
